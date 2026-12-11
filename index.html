@@ -33,6 +33,11 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1p
 .tb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sp{flex:1}
 @media(max-width:900px){.tb kbd,.brand span,.lbl{display:none}}
+.menuw{position:relative}
+#menu{position:absolute;right:0;top:calc(100% + 6px);z-index:8;display:flex;flex-direction:column;min-width:230px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+#menu button,#menu label{display:flex;align-items:center;min-height:40px;padding:0 12px;border:0;border-radius:6px;background:none;cursor:pointer;text-align:left;font-size:14px;font-weight:500}
+#menu button:hover,#menu label:hover,#menu label:focus-visible{background:var(--soft)}
+#menu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
 </style>
 <header>
   <div class="brand"><b>JANN'<i>IT</i></b><span>modelador de plantas</span></div>
@@ -54,11 +59,19 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1p
     <button class="tb" data-view="3d" aria-pressed="false">3D</button>
   </div>
   <div class="sp"></div>
-  <div class="grp">
-    <button class="tb" id="bProj" aria-pressed="false">Projetos</button>
-    <button class="tb" id="bNew">Novo</button>
-    <label class="tb" title="Abrir projeto (.json)">Abrir<input type="file" id="fOpen" accept=".json,application/json" hidden></label>
-    <button class="tb" id="bCopy" title="Copiar o projeto como JSON">Copiar</button>
+  <div class="grp menuw">
+    <button class="tb" id="bMenu" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div id="menu" role="menu" hidden>
+      <button role="menuitem" id="bProj" aria-pressed="false">Projetos…</button>
+      <button role="menuitem" id="mSave">Salvar</button>
+      <button role="menuitem" id="bNew">Novo</button>
+      <hr>
+      <label role="menuitem" tabindex="0">Abrir arquivo…<input type="file" id="fOpen" accept=".json,application/json" hidden></label>
+      <button role="menuitem" id="mDown">Baixar arquivo (.json)</button>
+      <button role="menuitem" id="bCopy">Copiar como texto</button>
+      <hr>
+      <button role="menuitem" id="mEx">Abrir exemplo (AP BJ)</button>
+    </div>
   </div>
 </header>
 
@@ -949,6 +962,14 @@ function projBind(on){const ps=()=>lsGet(PK,{});
   aside.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const c=lsGet(CK,[])[+b.dataset.c];if(!c)return;backup('antes de restaurar cópia');push();load(c.data);msg('Cópia restaurada: '+c.name)}))}
 $('#bProj').addEventListener('click',e=>{pmode=!pmode;e.currentTarget.setAttribute('aria-pressed',pmode);panel()});
 $('#bNew').addEventListener('click',newProj);
+{const mb=$('#bMenu'),mn=$('#menu'),close=()=>{mn.hidden=true;mb.setAttribute('aria-expanded','false')};
+  mb.addEventListener('click',e=>{e.stopPropagation();mn.hidden=!mn.hidden;mb.setAttribute('aria-expanded',!mn.hidden)});
+  mn.addEventListener('click',e=>{if(e.target.closest('button'))close()});
+  $('#fOpen').addEventListener('change',close);
+  document.addEventListener('click',e=>{if(!mn.hidden&&!e.target.closest('.menuw'))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){close();mb.focus()}},true);
+  $('#mSave').addEventListener('click',()=>saveProj(false));$('#mDown').addEventListener('click',download);$('#mEx').addEventListener('click',exemplo);
+  mn.querySelector('label').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#fOpen').click()}})}
 $('#fOpen').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';openFile(f)});
 $('#bCopy').addEventListener('click',()=>{const t=JSON.stringify({...S,img:S.img?{...S.img,...(!S.img.url&&imgEl?.src?.startsWith('data:')?{data:imgEl.src}:{})}:null},null,1);const show=()=>ask({title:'Projeto em JSON',text:'Copie o texto abaixo e salve como .json. Use Abrir para carregá-lo depois.',area:t,ok:'Fechar',cancel:''});try{navigator.clipboard.writeText(t).then(()=>{$('#st1').textContent='Projeto copiado como JSON. Cole num arquivo .json e use Abrir para voltar a ele.'},show)}catch(e){show()}});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
@@ -988,10 +1009,10 @@ function mark3(){clearTimeout(b3t);b3t=setTimeout(build3,drag?40:0)}
 function build3(){
   if(view==='2d'||!init3())return;const {grp,m}=T,D=pal();
   for(const c of [...grp.children]){grp.remove(c);c.geometry&&c.geometry.dispose()}
-  T.sc.background=new THREE.Color(D.bg3);T.ground.material.color.set(D.ground);m.wall.color.setHex(D.wall3);m.floor.color.setHex(D.floor3);m.edge.color.set(D.dark?0x000000:0x111111);
+  T.sc.background=new THREE.Color(D.bg3);T.ground.material.color.set(D.ground);m.wall.color.setHex(D.wall3);if(!m.wallT)m.wallT=new THREE.MeshStandardMaterial({transparent:true,opacity:.2,depthWrite:false,roughness:.9});m.wallT.color.setHex(D.wall3);m.floor.color.setHex(D.floor3);m.edge.color.set(D.dark?0x000000:0x111111);
   let maxH=0;
   for(const w of S.walls){
-    const G=wGeo(w),H=Math.min(w.h,cut??99,wallCap(G)),mat=sel?.k==='wall'&&sel.id===w.id?m.sel:m.wall;maxH=Math.max(maxH,w.h);
+    const G=wGeo(w),H=Math.min(w.h,cut??99,wallCap(G)),mat=sel?.k==='wall'&&sel.id===w.id?m.sel:wmode==='trans'&&cutsWall(G)?m.wallT:m.wall;maxH=Math.max(maxH,w.h);
     for(const [s,e] of solids(w,G))box(G,s,e,0,H,w.t,mat);
     for(const o of S.ops.filter(o=>o.w===w.id)){
       const s0=o.p-o.wd/2,s1=o.p+o.wd/2,top=o.type==='door'?o.ht:o.sill+o.ht,om=sel?.k==='op'&&sel.id===o.id;
@@ -1013,10 +1034,10 @@ function build3(){
 }
 function fit3(){const [x0,y0,x1,y1]=bbox();O.tx=(x0+x1)/2;O.tz=(y0+y1)/2;O.r=Math.max(x1-x0,y1-y0)*1.45+6;O.th=1.95;O.ph=.95;need3=true}
 // paredes do lado da câmera ficam baixas (recortadas), como no The Sims; 'baixas' abaixa todas
-let wmode='auto',lastCut='';const WM={auto:'recortadas',full:'inteiras',low:'baixas'};
+let wmode='auto',lastCut='';const WM={auto:'recortadas',trans:'translúcidas',full:'inteiras',low:'baixas'};
 function cutsWall(G){const c=Math.cos(O.th),s=Math.sin(O.th);return ((G.a.x+G.b.x)/2-O.tx)*c+((G.a.y+G.b.y)/2-O.tz)*s>.25}
-function wallCap(G){return wmode==='full'?99:wmode==='low'||cutsWall(G)?.3:99}
-function cutKey(){return wmode!=='auto'?wmode:S.walls.filter(w=>cutsWall(wGeo(w))).map(w=>w.id).join(',')}
+function wallCap(G){return wmode==='full'||wmode==='trans'?99:wmode==='low'||cutsWall(G)?.3:99}
+function cutKey(){return wmode==='auto'||wmode==='trans'?wmode+':'+S.walls.filter(w=>cutsWall(wGeo(w))).map(w=>w.id).join(','):wmode}
 function tick(){requestAnimationFrame(tick);if(!T||!need3||view==='2d')return;{const k=cutKey();if(k!==lastCut){lastCut=k;build3()}}need3=false;const r=c3.getBoundingClientRect();if(!r.width)return;const s=T.r.getSize(new THREE.Vector2());if(Math.abs(s.x-r.width)>.5||Math.abs(s.y-r.height)>.5){T.r.setSize(r.width,r.height,false);T.cam.aspect=r.width/r.height;T.cam.updateProjectionMatrix()}
   const sp=Math.sin(O.ph);T.cam.position.set(O.tx+O.r*sp*Math.cos(O.th),O.r*Math.cos(O.ph)+.6,O.tz+O.r*sp*Math.sin(O.th));T.cam.lookAt(O.tx,.6,O.tz);T.r.render(T.sc,T.cam)}
 const p3=new Map();let o3=null;
