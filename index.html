@@ -252,7 +252,7 @@ const CAT={
   cad_nossa:{free:1,n:'Cadeira estofada (a nossa)',g:'Nossos móveis',w:.47,d:.56,h:.9,s:'cadEst'},
   banco_nosso:{n:'Banco rústico (o nosso)',g:'Nossos móveis',w:1.5,d:.38,h:.47,s:'bancoRust'},
   sofa_nosso:{n:'Sofá bege com manta (o nosso)',g:'Nossos móveis',w:1.8,d:.88,h:.85,s:'sofaN'},
-  criado_prov:{n:'Criado provençal (o nosso)',g:'Nossos móveis',w:.45,d:.4,h:.6,s:'criadoProv'},
+  criado_prov:{n:'Criado provençal alto (o nosso)',g:'Nossos móveis',w:.32,d:.3,h:.75,s:'criadoProv'},
   mesa_prov:{n:'Mesa lateral provençal (a nossa)',g:'Nossos móveis',w:.95,d:.55,h:.62,s:'mesaProv'},
   abajur:{n:'Abajur',g:'Nossos móveis',w:.4,d:.4,h:.62,e:0,top:1,s:'abajur'},
   cama_cap:{n:'Cama com cabeceira capitonê (a nossa)',g:'Nossos móveis',w:1.83,d:2.05,h:.58,s:'camaCap'},
@@ -467,7 +467,7 @@ const D3={
     for(const sx of [-1,1]){const x0=sx<0?-w/2+a+.02:w/2-a-.44;B(x0,x0+.42,-d/2+b,-d/2+b+.13,.45,.84,M.cream)}
     B(-tw,tw,-d/2-.012,-d/2+b+.01,h-.005,h+.012,M.throw,1);B(-tw,tw,-d/2+b,-d/2+b+.014,.45,h+.012,M.throw,1);B(-tw,tw,-d/2+b,d/2,.45,.464,M.throw,1);B(-tw,tw,d/2,d/2+.014,.14,.464,M.throw,1)},
   criadoProv(B,C,w,d,h,M){for(const sx of [-1,1])for(const sy of [-1,1]){const x=sx*(w/2-.03),y=sy*(d/2-.03);B(x-.018,x+.018,y-.018,y+.018,0,h-.03,M.white)}
-    B(-w/2+.01,w/2-.01,-d/2+.01,d/2-.01,h-.17,h-.03,M.white);B(-w/2+.01,w/2-.01,-d/2+.01,d/2-.01,.08,.1,M.white);B(-w/2,w/2,-d/2,d/2,h-.03,h,M.wood);B(-.03,.03,d/2-.01,d/2+.012,h-.11,h-.09,M.dark,1)},
+    B(-w/2+.01,w/2-.01,-d/2+.01,d/2-.01,h-.17,h-.03,M.white);B(-w/2+.01,w/2-.01,-d/2+.01,d/2-.01,.08,.1,M.white);B(-w/2,w/2,-d/2,d/2,h-.03,h,M.pine);B(-.025,.025,d/2-.01,d/2+.014,h-.11,h-.095,M.dark,1);C(0,d/2+.006,.018,.006,h-.135,h-.105,M.dark)},
   mesaProv(B,C,w,d,h,M){B(-w/2,w/2,-d/2,d/2,h-.03,h,M.white);B(-w/2+.04,w/2-.04,-d/2+.04,d/2-.04,h-.14,h-.03,M.white);B(-.12,.12,d/2-.04,d/2-.025,h-.17,h-.06,M.white);B(-.07,.07,d/2-.025,d/2-.015,h-.12,h-.08,M.beigeD,1);
     for(const sx of [-1,1])for(const sy of [-1,1]){const x=sx*(w/2-.07),y=sy*(d/2-.07),o=(dx,dy,z0,z1,r)=>B(x+sx*dx-r,x+sx*dx+r,y+sy*dy-r,y+sy*dy+r,z0,z1,M.white);
       o(.02,.02,h*.62,h-.03,.035);o(.035,.035,h*.42,h*.62,.028);o(.015,.015,h*.2,h*.42,.022);o(-.01,-.01,.05,h*.2,.018);o(.015,.015,0,.05,.026)}},
@@ -574,10 +574,14 @@ function nossosNoExemplo(){const H=Math.PI/2,sw=(f,k)=>{const it=CAT[k];Object.a
   for(const f of S.furn){if(f.k==='mesa'&&Math.hypot(f.x-1.5,f.y-7.15)<.05)sw(f,'mesa_nossa');if(f.k==='cadeira'&&f.x<2.5&&f.y>6&&f.y<8){sw(f,'cad_nossa');f.w=CAT.cad_nossa.w}
     if(f.k==='sofa'&&Math.hypot(f.x-.93,f.y-9.6)<.05)sw(f,'sofa_nosso');if(f.k==='lav'&&Math.hypot(f.x-7.44,f.y-6.55)<.05){sw(f,'lav_gran');f.w=.7}if(f.k==='vaso'&&Math.hypot(f.x-6.3125,f.y-7.2)<.05)sw(f,'vaso_nosso')}
   if(!S.furn.some(f=>f.k==='cristaleira')){const it=CAT.cristaleira;S.furn.push({id:nid(),k:'cristaleira',x:5.9875+.18,y:6.5,rot:-H,w:it.w,d:it.d,h:it.h,e:0})}}
+function salaNossa(){const H=Math.PI/2,near=(f,k,x,y)=>f.k===k&&Math.hypot(f.x-x,f.y-y)<.05,A=(k,x,y,rot,o)=>{if(S.furn.some(f=>f.k===k))return;const it=CAT[k];S.furn.push({id:nid(),k,x,y,rot,w:it.w,d:it.d,h:it.h,e:it.e||0,...o})};
+  for(const f of S.furn){if(near(f,'mesa_nossa',1.5,7.15))f.y=7.0;if(f.k==='cad_nossa'&&Math.abs(f.y-6.7)<.05)f.y=6.55;if(f.k==='cad_nossa'&&Math.abs(f.y-7.6)<.05)f.y=7.45}
+  A('banco_nosso',1.92,11.19,Math.PI);A('mesa_prov',.755,8.2,-H);A('tapete',1.9,9.6,H);A('puff_lichia',2.7,10.55,0);
+  if(!S.furn.some(f=>f.k==='criado_prov')){A('criado_prov',.63,10.69,-H);A('abajur',.63,10.69,-H,{e:CAT.criado_prov.h})}}
 function sampleFurn(){
   const A=(k,x,y,rot,o)=>{const it=CAT[k];S.furn.push({id:nid(),k,x,y,rot,w:it.w,d:it.d,h:it.h,e:it.e||0,...o})},H=Math.PI/2;
   // cozinha: bancada na parede direita (face interna em x = 5,8125)
-  kitchenSet(A);A('gel',3.765,4.0,-H);A('penteadeira',3.105,5.0,H);S.kv=4;
+  kitchenSet(A);A('gel',3.765,4.0,-H);A('penteadeira',3.105,5.0,H);S.kv=5;
   // lavanderia e WC de serviço
   A('tanque_nosso',4.855,1.855,0);A('maq',5.51,1.955,0,{k:'lavaseca'});A('vaso',3.745,2.5,-H);
   // WC
@@ -590,7 +594,7 @@ function sampleFurn(){
   A('sofa',.93,9.6,-H,{w:1.85});A('mesa',1.5,7.15,H,{w:1.8});
   for(const y of [6.7,7.6]){A('cadeira',.85,y,-H);A('cadeira',2.15,y,H)}
   // office
-  nossosNoExemplo();
+  nossosNoExemplo();salaNossa();
   A('esc',6.27,10.2,H,{w:1.4});A('cad_esc',5.75,10.2,-H);A('estante',3.61,10.0,-H,{w:2});
 }
 
@@ -1036,7 +1040,8 @@ new MutationObserver(()=>{render();build3()}).observe(document.documentElement,{
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{render();build3()});
 try{const o=JSON.parse(localStorage.getItem(KEY)??localStorage.getItem(OLD));if(o&&Array.isArray(o.nodes)){S=Object.assign(blank(),o);if(S.sample&&!o.furn)sampleFurn();if(S.sample){invitaNoExemplo();cozinhaNossa();if((S.kv||0)<3){const A=(k,x,y,rot)=>{const it=CAT[k];if(!S.furn.some(f=>f.k===k))S.furn.push({id:nid(),k,x,y,rot,w:it.w,d:it.d,h:it.h,e:0})};A('box_cortina',6.4875,5.78,0);A('penteadeira',3.105,5.0,Math.PI/2);nossosNoExemplo();S.kv=3}
     if(S.kv<4){for(const f of S.furn){if(f.k==='box_cortina'&&Math.hypot(f.x-7.19,f.y-5.78)<.05){f.x=6.4875;f.h=CAT.box_cortina.h}if(f.k==='cristaleira'&&Math.hypot(f.x-6.1675,f.y-6.3)<.05)f.y=6.5}
-    if(!S.ops.some(o=>o.type==='win'&&o.wd<.75&&o.ht<.7))opAt('win',6.45,5.3,70,60,140);S.kv=4}}}}catch(e){}
+    if(!S.ops.some(o=>o.type==='win'&&o.wd<.75&&o.ht<.7))opAt('win',6.45,5.3,70,60,140);S.kv=4}
+    if(S.kv<5){salaNossa();S.kv=5}}}}catch(e){}
 if(!S)sample();
 syncImg();
 if(innerWidth<800)setView('2d');
