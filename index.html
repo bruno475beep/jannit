@@ -290,6 +290,8 @@ const CAT={
   ducha_kdt:{n:'Ducha KDT 6T',g:'Banheiro',w:.3,d:.32,h:2.25,s:'kdt'},
   tapete:{free:1,n:'Tapete de sisal (o nosso)',g:'Nossos móveis',w:2,d:1.4,h:.012,s:'tapete'},
   puff_lichia:{free:1,n:'Puff da Lichia',g:'Nossos móveis',w:1.1,d:.8,h:.38,s:'puff'},
+  pinus_gr:{n:'Guarda-roupa aberto de pinus (o nosso)',g:'Nossos móveis',w:1.75,d:.5,h:1.85,stack:1,s:'pinusGr'},
+  cesto:{free:1,n:'Cesto de roupa de bambu (o nosso)',g:'Nossos móveis',w:.4,d:.4,h:.58,s:'cesto'},
   pinus:{n:'Estante de pinus',g:'Nossos móveis',w:.65,d:.32,h:1.65,stack:1,s:'pinus'},
   arm_inf:{n:'Armário inferior',g:'Armários',w:.8,d:.55,h:.85,s:'arm'},
   gaveteiro:{n:'Gaveteiro',g:'Armários',w:.45,d:.55,h:.85,s:'gav'},
@@ -420,6 +422,9 @@ D2.micro=(c,w,d)=>{bx(c,-w/2,-d/2,w/2,d/2);ln(c,w/2-.12,-d/2,w/2-.12,d/2)};
 D2.tanqueS=D2.tanque;D2.lavaseca=D2.maq;
 D2.deco=(c,w,d)=>{rr(c,-w/2+.46,-d/2,w/2-(-w/2+.46),d,.06);rr(c,-w/2-.02,-d/2,.52,d,.04);bx(c,-w/2+.55,-d/2,-w/2+1.05,-d/2+.03)};
 D2.tapete=(c,w,d,L)=>{c.setLineDash([3*L,3*L]);bx(c,-w/2,-d/2,w/2,d/2,1);c.setLineDash([])};
+D2.pinusGr=(c,w,d,L)=>{bx(c,-w/2,-d/2,w/2,d/2);const x1=-w/2+w*.34,x2=x1+w*.24;ln(c,x1,-d/2,x1,d/2);ln(c,x2,-d/2,x2,d/2);c.setLineDash([4*L,3*L]);ln(c,-w/2+.03,0,x1-.03,0);ln(c,x2+.03,0,w/2-.03,0);c.setLineDash([]);
+  for(const [a,b] of [[-w/2,x1],[x2,w/2]])for(let x=a+.08;x<b-.05;x+=.09)ln(c,x-.03,-.12,x+.03,.12);for(let y=-d/2+.08;y<d/2;y+=.1)ln(c,x1,y,x2,y)};
+D2.cesto=(c,w,d)=>{ci(c,0,0,w/2);ci(c,0,0,w/2-.03,1)};
 D2.gav=D2.banc;D2.rack=D2.banc;
 function drawF(f,P,mode){
   const it=CAT[f.k];if(!it)return;const L=1/V.z;g.save();g.translate(X(f.x),Y(f.y));g.rotate(f.rot);g.scale(V.z,V.z);
@@ -527,6 +532,15 @@ const D3={
     B(-w/2+.01,w/2-.01,d/2-.02,d/2,.07,.24,M.white);C(0,d/2+.01,.015,.015,.15,.165,M.steel);
     B(-w/2+.01,w/2-.01,d/2-.02,d/2,.25,h-.05,M.white,1);B(-w/2+.07,w/2-.07,d/2-.002,d/2+.003,.32,h-.12,M.glass,1);for(const z of [.6,.92,1.24])B(-w/2+.03,w/2-.03,-d/2+.02,d/2-.04,z,z+.015,M.white,1);
     B(-w/2+.06,-w/2+.07,d/2,d/2+.02,.95,1,M.steel,1)},
+  pinusGr(B,C,w,d,h,M){const p=.04,x1=-w/2+w*.34,x2=x1+w*.24,xs=[-w/2+p/2,x1,x2,w/2-p/2],cl=['c0','c1','c2','c3','c4','c5','c6'];
+    for(const x of xs)for(const y of [-d/2+p/2,d/2-p/2])B(x-p/2,x+p/2,y-p/2,y+p/2,0,h-.03,M.pine);
+    B(-w/2,w/2,-d/2,d/2,h-.03,h,M.pine);for(const z of [.06,h-.3])for(const y of [-d/2+p/2,d/2-p/2])B(-w/2,w/2,y-p/2,y+p/2,z,z+.04,M.pine);
+    for(const x of xs)B(x-p/2,x+p/2,-d/2,d/2,.06,.1,M.pine);
+    for(const z of [.1,.42,.74,1.06,1.38])for(let y=-d/2+.05;y<d/2-.03;y+=.09)B(x1+p/2,x2-p/2,y-.035,y+.035,z,z+.018,M.pine,1);
+    let k=0;for(const [a,b] of [[-w/2+p,x1-p/2],[x2+p/2,w/2-p]]){B(a,b,-.012,.012,h-.36,h-.33,M.pine,1);
+      for(let x=a+.04;x<b-.02;x+=.045){const len=.55+((k*37)%9)/10*.7;B(x-.016,x+.016,-d/2+.08,d/2-.08,Math.max(.12,h-.38-len),h-.38,M[cl[k++%cl.length]],1)}}
+    for(let i=0;i<4;i++){const z=[.42,.74,1.06,1.38][i]+.02;B(x1+p,x2-p,-d/2+.08,d/2-.1,z,z+.12+.04*(i%2),M[cl[(i*3+1)%cl.length]],1)}},
+  cesto(B,C,w,d,h,M){C(0,0,w/2,d/2,0,h,M.bamboo);C(0,0,w/2+.006,d/2+.006,h-.04,h,M.bamboo);C(0,0,w/2-.02,d/2-.02,h-.005,h+.002,M.dark)},
   puff(B,C,w,d,h,M,CF,CT,SP){SP(0,0,w/2,d/2,0,h,M.char)},
   estante(B,C,w,d,h,M){B(-w/2,w/2,-d/2,-d/2+.015,0,h,M.wood);B(-w/2,-w/2+.02,-d/2,d/2,0,h,M.wood);B(w/2-.02,w/2,-d/2,d/2,0,h,M.wood);for(let i=0;i<=5;i++){const z=i*(h-.02)/5;B(-w/2+.02,w/2-.02,-d/2+.015,d/2,z,z+.02,M.wood)}},
 };
@@ -592,10 +606,11 @@ function salaNossa(){const H=Math.PI/2,near=(f,k,x,y)=>f.k===k&&Math.hypot(f.x-x
   A('banco_nosso',1.92,11.19,Math.PI);A('mesa_prov',.755,8.2,-H);A('tapete',1.9,9.6,H);A('puff_lichia',2.7,10.55,0);
   if(!S.furn.some(f=>f.k==='criado_prov')){A('criado_prov',.63,10.69,-H);A('abajur',.63,10.69,-H,{e:CAT.criado_prov.h})}}
 function comodaNoExemplo(){if(S.furn.some(f=>f.k==='comoda'))return;const it=CAT.comoda;S.furn.push({id:nid(),k:'comoda',x:8.895,y:5.59,rot:0,w:it.w,d:it.d,h:it.h,e:0})}
+function pinusGrNoExemplo(){for(const f of S.furn)if(f.k==='gr'&&Math.hypot(f.x-6.99,f.y-10.4)<.05){const it=CAT.pinus_gr;Object.assign(f,{k:'pinus_gr',w:it.w,d:it.d,h:it.h,x:6.69+it.d/2})}}
 function sampleFurn(){
   const A=(k,x,y,rot,o)=>{const it=CAT[k];S.furn.push({id:nid(),k,x,y,rot,w:it.w,d:it.d,h:it.h,e:it.e||0,...o})},H=Math.PI/2;
   // cozinha: bancada na parede direita (face interna em x = 5,8125)
-  kitchenSet(A);A('gel',3.765,4.0,-H);A('penteadeira',3.105,5.0,H);S.kv=6;
+  kitchenSet(A);A('gel',3.765,4.0,-H);A('penteadeira',3.105,5.0,H);S.kv=7;
   // lavanderia e WC de serviço
   A('tanque_nosso',4.855,1.855,0);A('maq',5.51,1.955,0,{k:'lavaseca'});A('vaso',3.745,2.5,-H);
   // WC
@@ -608,7 +623,7 @@ function sampleFurn(){
   A('sofa',.93,9.6,-H,{w:1.85});A('mesa',1.5,7.15,H,{w:1.8});
   for(const y of [6.7,7.6]){A('cadeira',.85,y,-H);A('cadeira',2.15,y,H)}
   // office
-  nossosNoExemplo();salaNossa();comodaNoExemplo();
+  nossosNoExemplo();salaNossa();comodaNoExemplo();pinusGrNoExemplo();
   A('esc',6.27,10.2,H,{w:1.4});A('cad_esc',5.75,10.2,-H);A('estante',3.61,10.0,-H,{w:2});
 }
 
@@ -999,7 +1014,7 @@ function init3(){
     fabL:ms(0xe6e0d4,{roughness:1}),beige:ms(0xd8cebe,{roughness:1}),cream:ms(0xf0e8d6,{roughness:1}),white:ms(0xf7f5f0,{roughness:.5}),cork:ms(0xb08850,{roughness:.9}),
     shade:new THREE.MeshStandardMaterial({color:0xf2e6cc,emissive:0x5a4626,roughness:.9,side:THREE.DoubleSide})};
   Object.assign(T.f,{gran:new THREE.MeshStandardMaterial({map:texGran(),roughness:.3}),beigeD:ms(0xb9ae9c,{roughness:1}),dkw:ms(0x4a3426,{roughness:.8}),green:ms(0x66705c,{roughness:.5}),
-    cerIn:ms(0xe4e4e2,{roughness:.2}),card:ms(0xc39a6b,{roughness:.95}),tape:ms(0xd8c39e,{roughness:.4}),pine:ms(0xe2c79c,{roughness:.85}),char:ms(0x2b2a2a,{roughness:1}),silver:ms(0xb9bcc0,{metalness:.5,roughness:.35}),granL:new THREE.MeshStandardMaterial({map:texGranL(),roughness:.3}),steelD:ms(0x8d9196,{metalness:.7,roughness:.25}),blk:ms(0x19191b,{roughness:.25,metalness:.2}),dkw2:ms(0x4a3022,{roughness:.55}),mirror:ms(0xd5dde0,{metalness:.35,roughness:.08}),brass:ms(0xb08d4a,{metalness:.7,roughness:.35}),curtain:new THREE.MeshStandardMaterial({map:texCurtain(),roughness:1,side:THREE.DoubleSide})});
+    cerIn:ms(0xe4e4e2,{roughness:.2}),card:ms(0xc39a6b,{roughness:.95}),tape:ms(0xd8c39e,{roughness:.4}),pine:ms(0xe2c79c,{roughness:.85}),char:ms(0x2b2a2a,{roughness:1}),bamboo:ms(0xc9a76d,{roughness:.8}),c0:ms(0x1f1f22,{roughness:1}),c1:ms(0xa77aa8,{roughness:1}),c2:ms(0xdfe6f2,{roughness:1}),c3:ms(0x8fb8a3,{roughness:1}),c4:ms(0xe8dcc6,{roughness:1}),c5:ms(0x26324a,{roughness:1}),c6:ms(0x8a5a44,{roughness:1}),silver:ms(0xb9bcc0,{metalness:.5,roughness:.35}),granL:new THREE.MeshStandardMaterial({map:texGranL(),roughness:.3}),steelD:ms(0x8d9196,{metalness:.7,roughness:.25}),blk:ms(0x19191b,{roughness:.25,metalness:.2}),dkw2:ms(0x4a3022,{roughness:.55}),mirror:ms(0xd5dde0,{metalness:.35,roughness:.08}),brass:ms(0xb08d4a,{metalness:.7,roughness:.35}),curtain:new THREE.MeshStandardMaterial({map:texCurtain(),roughness:1,side:THREE.DoubleSide})});
   {const ik=new THREE.MeshStandardMaterial({map:texIkat(),roughness:1});T.f.ikatBack=[ik,ik,T.f.fabL,T.f.fabL,T.f.fabL,ik]}
   T.f.sisal=new THREE.MeshStandardMaterial({map:texSisal(),roughness:1});
   T.fl={wood:new THREE.MeshStandardMaterial({map:texWood(),roughness:.45}),terra:new THREE.MeshStandardMaterial({map:texTile(0,[176,108,52],'#6d4a2c',18,.3),roughness:.5}),porc:new THREE.MeshStandardMaterial({map:texTile(0,[150,150,146],'#8a8a86',8,.6),roughness:.35})};
@@ -1065,7 +1080,8 @@ try{const o=JSON.parse(localStorage.getItem(KEY)??localStorage.getItem(OLD));if(
     if(S.kv<4){for(const f of S.furn){if(f.k==='box_cortina'&&Math.hypot(f.x-7.19,f.y-5.78)<.05){f.x=6.4875;f.h=CAT.box_cortina.h}if(f.k==='cristaleira'&&Math.hypot(f.x-6.1675,f.y-6.3)<.05)f.y=6.5}
     if(!S.ops.some(o=>o.type==='win'&&o.wd<.75&&o.ht<.7))opAt('win',6.45,5.3,70,60,140);S.kv=4}
     if(S.kv<5){salaNossa();S.kv=5}
-    if(S.kv<6){comodaNoExemplo();S.kv=6}}}}catch(e){}
+    if(S.kv<6){comodaNoExemplo();S.kv=6}
+    if(S.kv<7){pinusGrNoExemplo();S.kv=7}}}}catch(e){}
 if(!S)sample();
 syncImg();
 if(innerWidth<800)setView('2d');
