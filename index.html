@@ -495,6 +495,25 @@ const D3={
     // varão branco e cortina recolhida do lado direito
     B(-w/2,w/2,d/2-.04,d/2-.02,h-.02,h,M.white,1);PL(w/2-w*.5,w/2,d/2-.032,.06,h-.03,M.curtain)},
   tapete(B,C,w,d,h,M){B(-w/2,w/2,-d/2,d/2,0,h,M.sisal,1)},
+  granLisa(B,C,w,d,h,M){B(-w/2,w/2,-d/2,d/2,h-.03,h,M.granL);B(-w/2,w/2,d/2-.03,d/2,h-.08,h-.03,M.granL);B(-w/2,w/2,-d/2,-d/2+.02,h,h+.42,M.granL);B(-w/2,w/2,-d/2,-d/2+.12,h+.42,h+.445,M.granL)},
+  granCoz(B,C,w,d,h,M){D3.granLisa(B,C,w,d,h,M);B(-.28,.28,-.12,.2,h-.2,h-.03,M.steel);B(-.26,.26,-.1,.18,h-.002,h+.002,M.steelD,1);C(0,.04,.025,.025,h-.42,h-.2,M.cer);
+    C(0,-d/2+.06,.018,.018,h,h+.3,M.steel);B(-.01,.01,-d/2+.06,-d/2+.22,h+.28,h+.3,M.steel,1);C(0,-d/2+.22,.01,.01,h+.2,h+.28,M.steel)},
+  micro(B,C,w,d,h,M){B(-w/2,w/2,-d/2,d/2,0,h,M.char);B(-w/2+.02,w/2-.14,d/2,d/2+.003,.03,h-.03,M.steelD,1);B(w/2-.12,w/2-.02,d/2,d/2+.003,.03,h-.03,M.dark,1)},
+  tanqueS(B,C,w,d,h,M){B(-w/2,w/2,-d/2,d/2,h-.28,h,M.cer);B(-w/2+.05,w/2-.05,-d/2+.08,d/2-.05,h-.002,h+.002,M.cerIn,1);C(0,-.02,.03,.03,.25,h-.28,M.cer);
+    B(-.015,.015,-d/2,-d/2+.03,h+.36,h+.4,M.steel,1);C(0,-d/2+.03,.012,.012,h+.2,h+.5,M.dark);B(-.008,.008,-d/2+.03,-d/2+.12,h+.48,h+.5,M.dark,1);C(0,-d/2+.12,.008,.008,h+.32,h+.5,M.dark)},
+  lavaseca(B,C,w,d,h,M,CF){B(-w/2,w/2,-d/2,d/2,0,h,M.blk);CF(0,.42,.22,d/2,d/2+.025,M.steel);CF(0,.42,.18,d/2+.025,d/2+.035,M.steelD);B(-w/2+.02,w/2-.02,d/2,d/2+.004,h-.12,h-.11,M.dark,1);CF(.03,h-.065,.03,d/2,d/2+.025,M.steel)},
+  deco(B,C,w,d,h,M){const xl=-w/2+.46;B(-w/2+.03,w/2-.03,-d/2+.03,d/2-.05,0,.08,M.dkw2);
+    B(-w/2,xl,-d/2,d/2-.04,.08,.8,M.dkw2);B(-w/2+.03,xl-.03,d/2-.04,d/2-.035,.12,.6,M.dark,1);B(-w/2+.03,xl-.03,d/2-.04,d/2-.035,.64,.645,M.dark,1);B(-w/2-.02,xl+.04,-d/2,d/2,.8,.83,M.dkw2);
+    B(xl,w/2-.02,-d/2,d/2-.04,.08,.33,M.dkw2);B(xl,w/2,-d/2,d/2,.33,.37,M.dkw2);B(xl,w/2-.04,-d/2,-d/2+.2,.37,.58,M.dkw2);B(xl,w/2,-d/2,-d/2+.23,.58,.61,M.dkw2);
+    const x0=xl+.09,x1=xl+.59;B(x0,x1,-d/2,-d/2+.02,.61,h,M.dark);B(x0+.025,x1-.025,-d/2+.02,-d/2+.026,.64,h-.04,M.mirror,1);B(x0+.06,x1-.06,-d/2+.02,-d/2+.03,h-.035,h-.01,M.dark,1)},
+  pent(B,C,w,d,h,M){const g=.012;B(-w/2+.03,w/2-.03,-d/2+.02,d/2-.03,0,.06,M.dkw2);B(-w/2+.01,w/2-.01,-d/2,d/2-.02,.06,h-.03,M.dkw2);B(-w/2-.01,w/2+.01,-d/2-.005,d/2+.01,h-.03,h,M.dkw2);
+    const rows=[[.08,.25],[.27,.44],[.46,.63],[.65,.9]];for(let r=0;r<rows.length;r++){const [z0,z1]=rows[r],parts=r===3?[[-w/2+.04,-g/2],[g/2,w/2-.04]]:[[-w/2+.04,w/2-.04]];
+      for(const [x0,x1] of parts){B(x0,x1,d/2-.02,d/2,z0,z1-.01,M.dkw2);const zm=(z0+z1)/2;for(const xh of parts.length>1?[(x0+x1)/2]:[x0+.2,x1-.2]){B(xh-.05,xh+.05,d/2,d/2+.02,zm-.01,zm,M.brass,1);B(xh-.04,xh+.04,d/2,d/2+.008,zm+.008,zm+.022,M.brass,1)}}}},
+  crist(B,C,w,d,h,M){for(const sx of [-1,1])for(const sy of [-1,1])B(sx*(w/2-.03)-.018,sx*(w/2-.03)+.018,sy*(d/2-.03)-.018,sy*(d/2-.03)+.018,0,.06,M.white);
+    B(-w/2,w/2,-d/2,d/2-.02,.06,h-.04,M.white);B(-w/2-.015,w/2+.015,-d/2,d/2+.015,h-.04,h,M.white);
+    B(-w/2+.01,w/2-.01,d/2-.02,d/2,.07,.24,M.white);C(0,d/2+.01,.015,.015,.15,.165,M.steel);
+    B(-w/2+.01,w/2-.01,d/2-.02,d/2,.25,h-.05,M.white,1);B(-w/2+.07,w/2-.07,d/2-.002,d/2+.003,.32,h-.12,M.glass,1);for(const z of [.6,.92,1.24])B(-w/2+.03,w/2-.03,-d/2+.02,d/2-.04,z,z+.015,M.white,1);
+    B(-w/2+.06,-w/2+.07,d/2,d/2+.02,.95,1,M.steel,1)},
   puff(B,C,w,d,h,M,CF,CT,SP){SP(0,0,w/2,d/2,0,h,M.char)},
   estante(B,C,w,d,h,M){B(-w/2,w/2,-d/2,-d/2+.015,0,h,M.wood);B(-w/2,-w/2+.02,-d/2,d/2,0,h,M.wood);B(w/2-.02,w/2,-d/2,d/2,0,h,M.wood);for(let i=0;i<=5;i++){const z=i*(h-.02)/5;B(-w/2+.02,w/2-.02,-d/2+.015,d/2,z,z+.02,M.wood)}},
 };
@@ -521,6 +540,8 @@ function texSisal(){let sd=13;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 function floorMat(rm){const n=(rm.lab?.name||'').toLowerCase();if(!T.fl)return T.m.floor;
   if(/cozinha|lavanderia|serviço|servico/.test(n))return T.fl.terra;if(/wc|banheiro|lavabo/.test(n))return T.fl.porc;return T.fl.wood}
 function texChevron(){return cTex(256,256,(c,W,H)=>{c.fillStyle='#e9dcc6';c.fillRect(0,0,W,H);c.strokeStyle='#5b3a2b';c.lineWidth=5;for(let y=-8;y<H+8;y+=14){c.beginPath();for(let x=0;x<=W;x+=16)c.lineTo(x,y+((x/16)%2?5:-5));c.stroke()}},3)}
+// conferência: todo item do catálogo precisa de símbolo 2D e modelo 3D próprios (senão cai no desenho genérico de mesa)
+for(const [k,i] of Object.entries(CAT))if(!D2[i.s]||!D3[i.s])console.warn("JANN'IT: item sem desenho próprio:",k,i.s);
 function build3F(f){
   const it=CAT[f.k];if(!it)return;const top=cut??99,c=Math.cos(f.rot),s=Math.sin(f.rot),M=sel?.k==='furn'&&sel.id===f.id?new Proxy({},{get:()=>T.m.sel}):T.f;
   const place=(m,lx,ly,z)=>{m.position.set(f.x+lx*c-ly*s,z,f.y+lx*s+ly*c);m.rotation.y=-f.rot;m.castShadow=true;m.receiveShadow=true;T.grp.add(m)};
