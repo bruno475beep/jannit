@@ -471,8 +471,8 @@ const D3={
     const y0=-d/2+.05,y1=d/2-.08,k=.012;
     for(const [x0,x1] of INV.sec){B(x0,x1,y0,y0+k,.828,.852,M.dark);B(x0,x1,y1-k,y1,.828,.852,M.dark);B(x0,x0+k,y0,y1,.828,.852,M.dark);B(x1-k,x1,y0,y1,.828,.852,M.dark);B(x0,x1,(y0+y1)/2-k/2,(y0+y1)/2+k/2,.836,.852,M.dark,1);const xm=(x0+x1)/2;B(xm-k/2,xm+k/2,y0,y1,.836,.852,M.dark,1)}
   },
-  mesaRust(B,C,w,d,h,M,CF,CT,l=.09,ap=.1){B(-w/2,w/2,-d/2,d/2,h-.05,h,M.rust);B(-w/2+.01,w/2-.01,-d/2+.01,d/2-.01,h-.05-ap,h-.05,M.rust);for(const sx of [-1,1])for(const sy of [-1,1]){const x=sx*(w/2-l/2),y=sy*(d/2-l/2);B(x-l/2,x+l/2,y-l/2,y+l/2,0,h-.05,M.rust)}},
-  bancoRust(B,C,w,d,h,M,CF,CT){D3.mesaRust(B,C,w,d,h,M,CF,CT,.07,.08)},
+  mesaRust(B,C,w,d,h,M,CF,CT,SP,PL,l=.09,ap=.1){B(-w/2,w/2,-d/2,d/2,h-.05,h,M.rust);B(-w/2+.01,w/2-.01,-d/2+.01,d/2-.01,h-.05-ap,h-.05,M.rust);for(const sx of [-1,1])for(const sy of [-1,1]){const x=sx*(w/2-l/2),y=sy*(d/2-l/2);B(x-l/2,x+l/2,y-l/2,y+l/2,0,h-.05,M.rust)}},
+  bancoRust(B,C,w,d,h,M,CF,CT,SP,PL){D3.mesaRust(B,C,w,d,h,M,CF,CT,SP,PL,.07,.08)},
   cadEst(B,C,w,d,h,M){for(const sx of [-1,1])for(const sy of [-1,1]){const x=sx*(w/2-.04),y=sy*(d/2-.05);B(x-.016,x+.016,y-.016,y+.016,0,.4,M.wood)}B(-w/2,w/2,-d/2+.05,d/2,.4,.48,M.fabL);B(-w/2+.01,w/2-.01,-d/2,-d/2+.07,.42,h,M.ikatBack)},
   sofaN(B,C,w,d,h,M){const a=.17,b=.2,tw=w*.22;for(const sx of [-1,1])for(const sy of [-1,1])C(sx*(w/2-.06),sy*(d/2-.06),.025,.025,0,.1,M.wood);
     B(-w/2,w/2,-d/2,d/2,.1,.26,M.beige);B(-w/2+a,-.005,-d/2+b,d/2,.26,.45,M.beige);B(.005,w/2-a,-d/2+b,d/2,.26,.45,M.beige);B(-w/2,w/2,-d/2,-d/2+b,.26,h,M.beige);
@@ -591,10 +591,11 @@ function salaNossa(){const H=Math.PI/2,near=(f,k,x,y)=>f.k===k&&Math.hypot(f.x-x
   for(const f of S.furn){if(near(f,'mesa_nossa',1.5,7.15))f.y=7.0;if(f.k==='cad_nossa'&&Math.abs(f.y-6.7)<.05)f.y=6.55;if(f.k==='cad_nossa'&&Math.abs(f.y-7.6)<.05)f.y=7.45}
   A('banco_nosso',1.92,11.19,Math.PI);A('mesa_prov',.755,8.2,-H);A('tapete',1.9,9.6,H);A('puff_lichia',2.7,10.55,0);
   if(!S.furn.some(f=>f.k==='criado_prov')){A('criado_prov',.63,10.69,-H);A('abajur',.63,10.69,-H,{e:CAT.criado_prov.h})}}
+function comodaNoExemplo(){if(S.furn.some(f=>f.k==='comoda'))return;const it=CAT.comoda;S.furn.push({id:nid(),k:'comoda',x:8.895,y:5.59,rot:0,w:it.w,d:it.d,h:it.h,e:0})}
 function sampleFurn(){
   const A=(k,x,y,rot,o)=>{const it=CAT[k];S.furn.push({id:nid(),k,x,y,rot,w:it.w,d:it.d,h:it.h,e:it.e||0,...o})},H=Math.PI/2;
   // cozinha: bancada na parede direita (face interna em x = 5,8125)
-  kitchenSet(A);A('gel',3.765,4.0,-H);A('penteadeira',3.105,5.0,H);S.kv=5;
+  kitchenSet(A);A('gel',3.765,4.0,-H);A('penteadeira',3.105,5.0,H);S.kv=6;
   // lavanderia e WC de serviço
   A('tanque_nosso',4.855,1.855,0);A('maq',5.51,1.955,0,{k:'lavaseca'});A('vaso',3.745,2.5,-H);
   // WC
@@ -607,7 +608,7 @@ function sampleFurn(){
   A('sofa',.93,9.6,-H,{w:1.85});A('mesa',1.5,7.15,H,{w:1.8});
   for(const y of [6.7,7.6]){A('cadeira',.85,y,-H);A('cadeira',2.15,y,H)}
   // office
-  nossosNoExemplo();salaNossa();
+  nossosNoExemplo();salaNossa();comodaNoExemplo();
   A('esc',6.27,10.2,H,{w:1.4});A('cad_esc',5.75,10.2,-H);A('estante',3.61,10.0,-H,{w:2});
 }
 
@@ -839,7 +840,7 @@ function panel(){
   const st=aside.scrollTop,P=pal();
   if(pmode){h=projHTML()}
   else if(tool==='furn'){const grs=[...new Set(Object.values(CAT).map(i=>i.g))];
-    h=`<h2>Móveis</h2><p class="note">Escolha um item e clique na planta. Perto de uma parede, ele encosta de costas e se alinha aos vizinhos e ao canto (mesas, cadeiras e puff ficam soltos). Caixas e estantes empilham. <b>R</b> gira · <b>Shift</b> solta · <b>Esc</b> termina.</p>`+grs.map(gr=>`<h3>${gr}</h3><div class="cat">${Object.entries(CAT).filter(([,i])=>i.g===gr).map(([k,i])=>`<button data-k="${k}" aria-pressed="${k===furnPick}"><img alt="" src="${thumb(k,P)}"><span>${esc(i.n)}</span><small>${Math.round(i.w*100)} × ${Math.round(i.d*100)}</small></button>`).join('')}</div>`).join('')}
+    h=`<h2>Móveis</h2><p class="note">Escolha um item e clique na planta. Perto de uma parede, ele encosta de costas e se alinha aos vizinhos e ao canto (mesas, cadeiras e puff ficam soltos). Caixas e estantes empilham. <b>R</b> gira · <b>Shift</b> solta · <b>Esc</b> termina.</p><label class="f wide"><span>Procurar</span><input id="fq" type="search" autocomplete="off" placeholder="Ex.: cômoda, sofá, granito"></label>`+grs.map(gr=>`<h3 data-g>${gr}</h3><div class="cat">${Object.entries(CAT).filter(([,i])=>i.g===gr).map(([k,i])=>`<button data-k="${k}" aria-pressed="${k===furnPick}"><img alt="" src="${thumb(k,P)}"><span>${esc(i.n)}</span><small>${Math.round(i.w*100)} × ${Math.round(i.d*100)}</small></button>`).join('')}</div>`).join('')}
   else if(sel?.k==='wall'){const w=W(sel.id),G=wGeo(w);
     h=`<h2>${w.sep?'Divisória de ambiente':'Parede'}</h2>${fld('Comprimento','L',fmt(G.L),'m')}${w.sep?'':fld('Espessura','t',Math.round(w.t*100),'cm')+fld('Altura','h',fmt(w.h),'m')}
     <label class="chk"><input type="checkbox" id="cSep" ${w.sep?'checked':''}> Só divisória de ambiente (sem parede)</label>
@@ -881,6 +882,7 @@ function panel(){
   on('bDel',delSel);on('bRot',rotF);on('bDup',dupF);
   aside.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{furnPick=b.dataset.k;fGhost=null;panel()}));
   if(pmode)projBind(on);
+  on('fq',e=>{const q=e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');aside.querySelectorAll('.cat').forEach(g=>{let n=0;g.querySelectorAll('button').forEach(b=>{const ok=!q||b.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q);b.hidden=!ok;if(ok)n++});g.hidden=!n;g.previousElementSibling.hidden=!n})},'input');
   on('bFlip',()=>flipOp('flip'));on('bSide',()=>flipOp('side'));
   on('rName',e=>{const v=e.target.value.trim(),r=roomAt(sel);if(!r)return;push();if(r.lab){if(v)r.lab.name=v;else S.labels=S.labels.filter(l=>l!==r.lab)}else if(v)S.labels.push({x:r.ix,y:r.iy,name:v});changed()},'change');
   on('cSep',e=>{const w=W(sel.id);if(!w)return;push();if(e.target.checked){w.sep=true;S.ops=S.ops.filter(o=>o.w!==w.id)}else delete w.sep;changed()},'change');
@@ -1062,7 +1064,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{rend
 try{const o=JSON.parse(localStorage.getItem(KEY)??localStorage.getItem(OLD));if(o&&Array.isArray(o.nodes)){S=Object.assign(blank(),o);if(S.sample&&!o.furn)sampleFurn();if(S.sample){invitaNoExemplo();cozinhaNossa();if((S.kv||0)<3){const A=(k,x,y,rot)=>{const it=CAT[k];if(!S.furn.some(f=>f.k===k))S.furn.push({id:nid(),k,x,y,rot,w:it.w,d:it.d,h:it.h,e:0})};A('box_cortina',6.4875,5.78,0);A('penteadeira',3.105,5.0,Math.PI/2);nossosNoExemplo();S.kv=3}
     if(S.kv<4){for(const f of S.furn){if(f.k==='box_cortina'&&Math.hypot(f.x-7.19,f.y-5.78)<.05){f.x=6.4875;f.h=CAT.box_cortina.h}if(f.k==='cristaleira'&&Math.hypot(f.x-6.1675,f.y-6.3)<.05)f.y=6.5}
     if(!S.ops.some(o=>o.type==='win'&&o.wd<.75&&o.ht<.7))opAt('win',6.45,5.3,70,60,140);S.kv=4}
-    if(S.kv<5){salaNossa();S.kv=5}}}}catch(e){}
+    if(S.kv<5){salaNossa();S.kv=5}
+    if(S.kv<6){comodaNoExemplo();S.kv=6}}}}catch(e){}
 if(!S)sample();
 syncImg();
 if(innerWidth<800)setView('2d');
