@@ -6,6 +6,7 @@ Modelador de plantas arquitetônicas que roda no navegador, num espírito de BIM
 
 - Paredes com snap, cotas e comprimento digitado (número + Enter)
 - Portas e janelas, com dobradiça e lado invertíveis
+- Móveis: armários, bancadas com cuba, torneiras, cooktop, geladeira, louças, camas, sofás, mesas e mais. Perto de uma parede, o móvel encosta nela e se alinha aos vizinhos
 - Ambientes com área útil e perímetro calculados pela face interna das paredes
 - Planta de fundo (PNG/JPG) com calibração de escala
 - Vista 3D ao lado, com corte de altura
@@ -13,4 +14,4 @@ Modelador de plantas arquitetônicas que roda no navegador, num espírito de BIM
 
 É um único `index.html`, sem build. O 3D usa three.js (r128, via CDN).
 
-Atalhos: `V` selecionar · `W` parede · `P` porta · `J` janela · `F`/`G` inverter porta · `E` enquadrar · `Ctrl+Z` desfazer · `Espaço` + arrastar move a vista.
+Atalhos: `V` selecionar · `W` parede · `P` porta · `J` janela · `M` móveis · `R` girar · `D` duplicar · `F`/`G` inverter porta · `E` enquadrar · `Ctrl+Z` desfazer · `Espaço` + arrastar move a vista.
