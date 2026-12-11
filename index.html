@@ -55,6 +55,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1p
   </div>
   <div class="sp"></div>
   <div class="grp">
+    <button class="tb" id="bProj" aria-pressed="false">Projetos</button>
     <button class="tb" id="bNew">Novo</button>
     <label class="tb" title="Abrir projeto (.json)">Abrir<input type="file" id="fOpen" accept=".json,application/json" hidden></label>
     <button class="tb" id="bCopy" title="Copiar o projeto como JSON">Copiar</button>
@@ -96,6 +97,7 @@ aside h3{font-size:13px;font-weight:600;color:var(--mute);margin:22px 0 8px}
 .rl{list-style:none;padding:0;margin:0}
 .rl button{width:100%;display:flex;justify-content:space-between;gap:8px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;cursor:pointer;min-height:44px;font-size:14px;text-align:left}
 .rl button span:last-child{color:var(--mute);white-space:nowrap}
+.rl li{display:flex;gap:4px}.rl li button span:last-child{white-space:normal;text-align:right;font-size:12px;flex:0 0 auto;max-width:42%}aside{overflow-x:hidden}.rl li .x{width:44px;flex:0 0 44px;justify-content:center;color:var(--mute);font-size:18px}
 .chk{display:flex;gap:10px;align-items:center;min-height:40px;font-size:14px}
 .chk input{width:18px;height:18px;accent-color:var(--ink)}
 aside input[type=range]{width:100%;accent-color:var(--ink)}
@@ -251,7 +253,7 @@ const CAT={
   banco_nosso:{n:'Banco rústico (o nosso)',g:'Nossos móveis',w:1.5,d:.38,h:.47,s:'bancoRust'},
   sofa_nosso:{n:'Sofá bege com manta (o nosso)',g:'Nossos móveis',w:1.8,d:.88,h:.85,s:'sofaN'},
   criado_prov:{n:'Criado provençal (o nosso)',g:'Nossos móveis',w:.45,d:.4,h:.6,s:'criadoProv'},
-  mesa_prov:{n:'Mesa lateral provençal (a nossa)',g:'Nossos móveis',w:1,d:.5,h:.75,s:'mesaProv'},
+  mesa_prov:{n:'Mesa lateral provençal (a nossa)',g:'Nossos móveis',w:.95,d:.55,h:.62,s:'mesaProv'},
   abajur:{n:'Abajur',g:'Nossos móveis',w:.4,d:.4,h:.62,e:0,top:1,s:'abajur'},
   cama_cap:{n:'Cama com cabeceira capitonê (a nossa)',g:'Nossos móveis',w:1.83,d:2.05,h:.58,s:'camaCap'},
   criado_mad:{n:'Criado de madeira escura (o nosso)',g:'Nossos móveis',w:.45,d:.4,h:.6,s:'criadoMad'},
@@ -273,6 +275,7 @@ const CAT={
   cristaleira:{n:'Cristaleira de banheiro (a nossa)',g:'Nossos móveis',w:.46,d:.36,h:1.78,s:'crist'},
   box_cortina:{n:'Box com cortina e ducha KDT 6T (o nosso)',g:'Nossos móveis',w:1,d:.84,h:2.1,s:'boxCort'},
   ducha_kdt:{n:'Ducha KDT 6T',g:'Banheiro',w:.3,d:.32,h:2.25,s:'kdt'},
+  tapete:{free:1,n:'Tapete de sisal (o nosso)',g:'Nossos móveis',w:2,d:1.4,h:.012,s:'tapete'},
   puff_lichia:{free:1,n:'Puff da Lichia',g:'Nossos móveis',w:1.1,d:.8,h:.38,s:'puff'},
   pinus:{n:'Estante de pinus',g:'Nossos móveis',w:.65,d:.32,h:1.65,stack:1,s:'pinus'},
   arm_inf:{n:'Armário inferior',g:'Armários',w:.8,d:.55,h:.85,s:'arm'},
@@ -403,6 +406,7 @@ D2.granCoz=(c,w,d)=>{D2.granLisa(c,w,d);rr(c,-.28,-.12,.56,.32,.03);ci(c,0,-d/2+
 D2.micro=(c,w,d)=>{bx(c,-w/2,-d/2,w/2,d/2);ln(c,w/2-.12,-d/2,w/2-.12,d/2)};
 D2.tanqueS=D2.tanque;D2.lavaseca=D2.maq;
 D2.deco=(c,w,d)=>{rr(c,-w/2+.46,-d/2,w/2-(-w/2+.46),d,.06);rr(c,-w/2-.02,-d/2,.52,d,.04);bx(c,-w/2+.55,-d/2,-w/2+1.05,-d/2+.03)};
+D2.tapete=(c,w,d,L)=>{c.setLineDash([3*L,3*L]);bx(c,-w/2,-d/2,w/2,d/2,1);c.setLineDash([])};
 D2.gav=D2.banc;D2.rack=D2.banc;
 function drawF(f,P,mode){
   const it=CAT[f.k];if(!it)return;const L=1/V.z;g.save();g.translate(X(f.x),Y(f.y));g.rotate(f.rot);g.scale(V.z,V.z);
@@ -464,8 +468,9 @@ const D3={
     B(-tw,tw,-d/2-.012,-d/2+b+.01,h-.005,h+.012,M.throw,1);B(-tw,tw,-d/2+b,-d/2+b+.014,.45,h+.012,M.throw,1);B(-tw,tw,-d/2+b,d/2,.45,.464,M.throw,1);B(-tw,tw,d/2,d/2+.014,.14,.464,M.throw,1)},
   criadoProv(B,C,w,d,h,M){for(const sx of [-1,1])for(const sy of [-1,1]){const x=sx*(w/2-.03),y=sy*(d/2-.03);B(x-.018,x+.018,y-.018,y+.018,0,h-.03,M.white)}
     B(-w/2+.01,w/2-.01,-d/2+.01,d/2-.01,h-.17,h-.03,M.white);B(-w/2+.01,w/2-.01,-d/2+.01,d/2-.01,.08,.1,M.white);B(-w/2,w/2,-d/2,d/2,h-.03,h,M.wood);B(-.03,.03,d/2-.01,d/2+.012,h-.11,h-.09,M.dark,1)},
-  mesaProv(B,C,w,d,h,M){B(-w/2,w/2,-d/2,d/2,h-.035,h,M.white);B(-w/2+.03,w/2-.03,-d/2+.03,d/2-.03,h-.13,h-.035,M.white);
-    for(const sx of [-1,1])for(const sy of [-1,1]){const x=sx*(w/2-.06),y=sy*(d/2-.06);B(x-.03,x+.03,y-.03,y+.03,.38,h-.035,M.white);const x2=x+sx*.02,y2=y+sy*.02;B(x2-.018,x2+.018,y2-.018,y2+.018,0,.4,M.white)}},
+  mesaProv(B,C,w,d,h,M){B(-w/2,w/2,-d/2,d/2,h-.03,h,M.white);B(-w/2+.04,w/2-.04,-d/2+.04,d/2-.04,h-.14,h-.03,M.white);B(-.12,.12,d/2-.04,d/2-.025,h-.17,h-.06,M.white);B(-.07,.07,d/2-.025,d/2-.015,h-.12,h-.08,M.beigeD,1);
+    for(const sx of [-1,1])for(const sy of [-1,1]){const x=sx*(w/2-.07),y=sy*(d/2-.07),o=(dx,dy,z0,z1,r)=>B(x+sx*dx-r,x+sx*dx+r,y+sy*dy-r,y+sy*dy+r,z0,z1,M.white);
+      o(.02,.02,h*.62,h-.03,.035);o(.035,.035,h*.42,h*.62,.028);o(.015,.015,h*.2,h*.42,.022);o(-.01,-.01,.05,h*.2,.018);o(.015,.015,0,.05,.026)}},
   abajur(B,C,w,d,h,M,CF,CT){C(0,0,.09,.09,0,.24,M.cork);C(0,0,.01,.01,.24,.42,M.dark);CT(0,0,.12,.19,.4,h,M.shade)},
   camaCap(B,C,w,d,h,M){const m=.125,bw=w/2-m;B(-bw,bw,-d/2+.08,d/2,.03,.33,M.beige);B(-bw+.01,bw-.01,-d/2+.09,d/2-.01,.33,h-.02,M.lin);
     B(-bw-.012,bw+.012,-d/2+.5,d/2+.012,h-.03,h+.012,M.lin);B(-bw-.012,-bw,-d/2+.5,d/2+.012,.12,h-.03,M.lin,1);B(bw,bw+.012,-d/2+.5,d/2+.012,.12,h-.03,M.lin,1);B(-bw,bw,d/2,d/2+.012,.12,h-.03,M.lin,1);
@@ -489,6 +494,7 @@ const D3={
     B(x0,x0+.04,y-.03,y+.03,z-.43,z-.37,M.steel,1);C(x0+.03,y+.12,.006,.006,1.0,z-.4,M.steel);B(x0,x0+.05,y+.09,y+.15,.95,1.03,M.dark,1);B(x0,x0+.04,y-.06,y,.97,1.03,M.steel,1);
     // varão branco e cortina recolhida do lado direito
     B(-w/2,w/2,d/2-.04,d/2-.02,h-.02,h,M.white,1);PL(w/2-w*.5,w/2,d/2-.032,.06,h-.03,M.curtain)},
+  tapete(B,C,w,d,h,M){B(-w/2,w/2,-d/2,d/2,0,h,M.sisal,1)},
   puff(B,C,w,d,h,M,CF,CT,SP){SP(0,0,w/2,d/2,0,h,M.char)},
   estante(B,C,w,d,h,M){B(-w/2,w/2,-d/2,-d/2+.015,0,h,M.wood);B(-w/2,-w/2+.02,-d/2,d/2,0,h,M.wood);B(w/2-.02,w/2,-d/2,d/2,0,h,M.wood);for(let i=0;i<=5;i++){const z=i*(h-.02)/5;B(-w/2+.02,w/2-.02,-d/2+.015,d/2,z,z+.02,M.wood)}},
 };
@@ -505,6 +511,15 @@ function texGranL(){let sd=23;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 function texIkat(){let sd=5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;return cTex(256,256,(c,W,H)=>{c.fillStyle='#ebe3d3';c.fillRect(0,0,W,H);
   for(let r=0;r<4;r++)for(let k=0;k<3;k++){const cx=(k+(r%2)*.5)*W/3+20,cy=r*H/4+32,col=r%2?'#8c3b3b':'#c49a52';c.fillStyle=col;
     for(let i=-6;i<=6;i++){const hw=(6-Math.abs(i))*5+rnd()*6;c.fillRect(cx-hw,cy+i*4,hw*2,3)}}},1)}
+function texWood(){let sd=3;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const t=cTex(512,512,(c,W,H)=>{const rows=8,ph=H/rows;
+  for(let r=0;r<rows;r++){let x=-rnd()*W;while(x<W){const l=W*(.35+rnd()*.5),base=[[98,50,30],[112,58,34],[104,54,31],[122,64,38],[92,47,28]][Math.floor(rnd()*5)];
+    for(const off of [0,-W,W]){c.fillStyle=`rgb(${base[0]},${base[1]},${base[2]})`;c.fillRect(x+off,r*ph,l,ph);for(let k=0;k<14;k++){c.fillStyle=`rgba(${rnd()<.5?40:170},${rnd()<.5?20:90},10,${.08+rnd()*.1})`;c.fillRect(x+off,r*ph+rnd()*ph,l,1+rnd()*2)}c.fillStyle='rgba(30,15,8,.6)';c.fillRect(x+off,r*ph,2,ph)}
+    x+=l}c.fillStyle='rgba(30,15,8,.55)';c.fillRect(0,r*ph,W,1.5)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/1.2,1/1.2);return t}
+function texTile(px,base,grout,var_,rep){let sd=9;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;const t=cTex(256,256,(c,W,H)=>{const n=2,q=W/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=(rnd()-.5)*var_;c.fillStyle=`rgb(${base[0]+v|0},${base[1]+v|0},${base[2]+v|0})`;c.fillRect(i*q,j*q,q,q)}
+  c.fillStyle=grout;for(let i=0;i<=n;i++){c.fillRect(i*q-1,0,2,H);c.fillRect(0,i*q-1,W,2)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/rep,1/rep);return t}
+function texSisal(){let sd=13;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;return cTex(256,256,(c,W,H)=>{c.fillStyle='#6f6b58';c.fillRect(0,0,W,H);for(let i=0;i<6000;i++){c.fillStyle=rnd()<.5?'rgba(150,144,120,.6)':'rgba(60,58,48,.6)';c.fillRect(rnd()*W,rnd()*H,3,1)}},4)}
+function floorMat(rm){const n=(rm.lab?.name||'').toLowerCase();if(!T.fl)return T.m.floor;
+  if(/cozinha|lavanderia|serviço|servico/.test(n))return T.fl.terra;if(/wc|banheiro|lavabo/.test(n))return T.fl.porc;return T.fl.wood}
 function texChevron(){return cTex(256,256,(c,W,H)=>{c.fillStyle='#e9dcc6';c.fillRect(0,0,W,H);c.strokeStyle='#5b3a2b';c.lineWidth=5;for(let y=-8;y<H+8;y+=14){c.beginPath();for(let x=0;x<=W;x+=16)c.lineTo(x,y+((x/16)%2?5:-5));c.stroke()}},3)}
 function build3F(f){
   const it=CAT[f.k];if(!it)return;const top=cut??99,c=Math.cos(f.rot),s=Math.sin(f.rot),M=sel?.k==='furn'&&sel.id===f.id?new Proxy({},{get:()=>T.m.sel}):T.f;
@@ -687,6 +702,7 @@ function zoomAt(mx,my,f){const w=toW({x:mx,y:my});V.z=clamp(V.z*f,4,900);V.ox=mx
 const ptrs=new Map();let pinch=null;
 c2.addEventListener('contextmenu',e=>e.preventDefault());
 c2.addEventListener('pointerdown',e=>{
+  if(pmode){pmode=false;$('#bProj').setAttribute('aria-pressed','false')}
   c2.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
   if(ptrs.size===2){drag=null;const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};return}
   const m={x:e.offsetX,y:e.offsetY},p=toW(m);cur=p;shift=e.shiftKey;
@@ -783,7 +799,8 @@ function panel(){
   if(sel?.k==='room'&&!roomAt(sel))sel=null;
   if(sel?.k==='furn'&&!F(sel.id))sel=null;
   const st=aside.scrollTop,P=pal();
-  if(tool==='furn'){const grs=[...new Set(Object.values(CAT).map(i=>i.g))];
+  if(pmode){h=projHTML()}
+  else if(tool==='furn'){const grs=[...new Set(Object.values(CAT).map(i=>i.g))];
     h=`<h2>Móveis</h2><p class="note">Escolha um item e clique na planta. Perto de uma parede, ele encosta de costas e se alinha aos vizinhos e ao canto (mesas, cadeiras e puff ficam soltos). Caixas e estantes empilham. <b>R</b> gira · <b>Shift</b> solta · <b>Esc</b> termina.</p>`+grs.map(gr=>`<h3>${gr}</h3><div class="cat">${Object.entries(CAT).filter(([,i])=>i.g===gr).map(([k,i])=>`<button data-k="${k}" aria-pressed="${k===furnPick}"><img alt="" src="${thumb(k,P)}"><span>${esc(i.n)}</span><small>${Math.round(i.w*100)} × ${Math.round(i.d*100)}</small></button>`).join('')}</div>`).join('')}
   else if(sel?.k==='wall'){const w=W(sel.id),G=wGeo(w);
     h=`<h2>${w.sep?'Divisória de ambiente':'Parede'}</h2>${fld('Comprimento','L',fmt(G.L),'m')}${w.sep?'':fld('Espessura','t',Math.round(w.t*100),'cm')+fld('Altura','h',fmt(w.h),'m')}
@@ -825,6 +842,7 @@ function panel(){
   const on=(id,f,ev='click')=>{const el=aside.querySelector('#'+id);if(el)el.addEventListener(ev,f)};
   on('bDel',delSel);on('bRot',rotF);on('bDup',dupF);
   aside.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{furnPick=b.dataset.k;fGhost=null;panel()}));
+  if(pmode)projBind(on);
   on('bFlip',()=>flipOp('flip'));on('bSide',()=>flipOp('side'));
   on('rName',e=>{const v=e.target.value.trim(),r=roomAt(sel);if(!r)return;push();if(r.lab){if(v)r.lab.name=v;else S.labels=S.labels.filter(l=>l!==r.lab)}else if(v)S.labels.push({x:r.ix,y:r.iy,name:v});changed()},'change');
   on('cSep',e=>{const w=W(sel.id);if(!w)return;push();if(e.target.checked){w.sep=true;S.ops=S.ops.filter(o=>o.w!==w.id)}else delete w.sep;changed()},'change');
@@ -862,10 +880,51 @@ function ask({title,text,val,unit,area:ar,ok='OK',cancel='Cancelar'}){return new
 /* ---------- menu ---------- */
 document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
 $('#bUndo').addEventListener('click',undo);$('#bRedo').addEventListener('click',redo);$('#bFit').addEventListener('click',fit);
-$('#bNew').addEventListener('click',()=>ask({title:'Novo projeto',text:'A planta atual será apagada. Você ainda pode desfazer com Ctrl+Z.',ok:'Começar do zero'}).then(v=>{if(!v)return;push();const keep=S.img;S=blank();S.img=keep;sel=null;setTool('wall');changed();fit()}));
-$('#fOpen').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||!Array.isArray(o.nodes)||!Array.isArray(o.walls))throw 0;push();const dat=o.img?.data;if(o.img)delete o.img.data;S=Object.assign(blank(),o,{sample:false});
-  S.seq=Math.max(+S.seq||1,...[...S.nodes,...S.walls,...S.ops,...S.furn].map(x=>x.id+1));
-  if(dat){try{localStorage.setItem(KEY+'.img',dat)}catch(er){}}syncImg(dat);normalize();sel=null;changed();fit()}).catch(()=>ask({title:'Arquivo não reconhecido',text:"Escolha um projeto do JANN'IT copiado em formato JSON.",cancel:''}))});
+/* ---------- projetos: salvos no navegador, cópias automáticas e arquivo .json ---------- */
+let pmode=false;const PK='jannit.projetos',CK='jannit.copias';
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const msg=t=>{$('#st1').textContent=t};
+function imgData(){return S.img&&!S.img.url&&imgEl?.src?.startsWith('data:')?imgEl.src:null}
+function snapshot(){const d=imgData(),o=JSON.parse(JSON.stringify(S));if(o.img&&d)o.img.data=d;return o}
+function pname(){return S.name||(S.sample?'Apartamento BJ (exemplo)':'Sem nome')}
+// antes de trocar de projeto, o atual vai para as cópias automáticas (as 8 últimas)
+function backup(why){if(!S||(!S.walls.length&&!S.furn.length))return;const c=lsGet(CK,[]);c.unshift({t:Date.now(),why,name:pname(),data:snapshot()});while(c.length>8)c.pop();while(c.length&&!lsSet(CK,c))c.pop()}
+function load(o){o=JSON.parse(JSON.stringify(o));const dat=o.img?.data;if(o.img)delete o.img.data;delete o.app;S=Object.assign(blank(),o);
+  S.seq=Math.max(+S.seq||1,...[...S.nodes,...S.walls,...S.ops,...S.furn].map(x=>x.id+1));if(dat){try{localStorage.setItem(KEY+'.img',dat)}catch(er){}}syncImg(dat);normalize();sel=null;changed();fit()}
+function saveProj(asNew){const ps=lsGet(PK,{});if(asNew||!S.pid||!ps[S.pid])S.pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);if(!S.name)S.name=pname().replace(' (exemplo)','');
+  ps[S.pid]={name:S.name,t:Date.now(),data:snapshot()};if(!lsSet(PK,ps)){ask({title:'Sem espaço no navegador',text:'O projeto não coube no armazenamento do navegador (a imagem de fundo costuma ser o que pesa). Use "Baixar arquivo" para guardá-lo.',cancel:''});return}
+  save();msg('Projeto salvo: '+S.name);panel()}
+function download(){const t=JSON.stringify({app:"JANN'IT",...snapshot()},null,1),nm=(pname().replace(/[^\wÀ-ú ()-]+/g,'').trim()||'projeto')+'.jannit.json';
+  const copy=()=>ask({title:'Projeto em JSON',text:'Copie o texto e salve como '+nm,area:t,ok:'Fechar',cancel:''});
+  // dentro do claude.ai o download passa pelo visualizador; fora dele (GitHub Pages), um link de download comum
+  if(dlApi){dlApi.save({filename:nm,data:t}).then(()=>msg('Arquivo salvo: '+nm)).catch(e=>{if(e?.code==='declined')msg('Download cancelado');else if(e?.code==='rate_limited')msg('Aguarde um instante e tente de novo');else copy()});return}
+  if(window.claude){copy();return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);msg('Arquivo baixado: '+nm)}catch(e){copy()}}
+let dlApi=null;try{window.claude?.use?.('downloads').then(d=>{dlApi=d}).catch(()=>{})}catch(e){}
+function openFile(f){if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!o||!Array.isArray(o.nodes)||!Array.isArray(o.walls))throw 0;backup('antes de abrir arquivo');push();load(o);msg('Projeto aberto: '+pname())})
+  .catch(()=>ask({title:'Arquivo não reconhecido',text:"Escolha um projeto do JANN'IT salvo em formato .json.",cancel:''}))}
+function newProj(){ask({title:'Novo projeto',text:'O projeto atual vai para as cópias automáticas (em Projetos), e você ainda pode desfazer com Ctrl+Z.',ok:'Começar do zero'}).then(v=>{if(!v)return;backup('antes de Novo');push();S=blank();syncImg();sel=null;setTool('wall');changed();fit()})}
+function exemplo(){backup('antes de abrir o exemplo');push();S=blank();sample();syncImg();sel=null;changed();fit();msg('Exemplo do Apartamento BJ aberto')}
+function projHTML(){const ps=lsGet(PK,{}),cs=lsGet(CK,[]),dt=t=>new Date(t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),ids=Object.keys(ps).sort((a,b)=>ps[b].t-ps[a].t);
+  return `<h2>Projetos</h2><label class="f wide"><span>Nome deste projeto</span><input id="pName" autocomplete="off" value="${esc(S.name||'')}" placeholder="${esc(pname())}"></label>
+  <div class="row"><button class="btn pri" id="pSave">Salvar</button><button class="btn" id="pSaveNew">Salvar como novo</button></div>
+  <div class="row"><button class="btn" id="pNew">Novo</button><button class="btn" id="pEx">Abrir exemplo (AP BJ)</button></div>
+  <h3>Salvos neste navegador</h3>${ids.length?`<ul class="rl">${ids.map(id=>`<li><button data-p="${id}"><span>${esc(ps[id].name)}${id===S.pid?' · aberto':''}</span><span>${dt(ps[id].t)}</span></button><button class="x" data-pdel="${id}" title="Excluir" aria-label="Excluir ${esc(ps[id].name)}">×</button></li>`).join('')}</ul>`:'<p class="note">Nenhum ainda. Dê um nome e use Salvar.</p>'}
+  <h3>Arquivo</h3><div class="row"><button class="btn" id="pDown">Baixar arquivo (.json)</button><label class="btn">Abrir arquivo<input type="file" id="pOpen" accept=".json,application/json" hidden></label></div>
+  <p class="note">O arquivo .json guarda tudo (paredes, aberturas, ambientes, móveis e a imagem de fundo). É o jeito de guardar de verdade, levar para outro computador ou mandar para alguém. Os salvos acima ficam só neste navegador.</p>
+  <h3>Cópias automáticas</h3><p class="note">Antes de Novo, Abrir ou Exemplo, o projeto anterior é guardado aqui (os 8 últimos).</p>
+  ${cs.length?`<ul class="rl">${cs.map((c,i)=>`<li><button data-c="${i}"><span>${esc(c.name)} <em class="note">${esc(c.why||'')}</em></span><span>${dt(c.t)}</span></button></li>`).join('')}</ul>`:'<p class="note">Nenhuma ainda.</p>'}
+  <div class="row"><button class="btn" id="pClose">Fechar</button></div>`}
+function projBind(on){const ps=()=>lsGet(PK,{});
+  on('pName',e=>{S.name=e.target.value.trim();save();msg('Nome: '+pname())},'change');on('pSave',()=>saveProj(false));on('pSaveNew',()=>saveProj(true));on('pNew',newProj);on('pEx',exemplo);on('pDown',download);
+  on('pOpen',e=>{const f=e.target.files[0];e.target.value='';openFile(f)},'change');on('pClose',()=>{pmode=false;$('#bProj').setAttribute('aria-pressed','false');panel()});
+  aside.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=ps()[b.dataset.p];if(!p)return;backup('antes de abrir '+p.name);push();load(p.data);msg('Projeto aberto: '+p.name)}));
+  aside.querySelectorAll('[data-pdel]').forEach(b=>b.addEventListener('click',()=>{const all=ps(),p=all[b.dataset.pdel];if(!p)return;ask({title:'Excluir projeto salvo',text:`Excluir "${p.name}" deste navegador? Não dá para desfazer.`,ok:'Excluir'}).then(v=>{if(!v)return;delete all[b.dataset.pdel];lsSet(PK,all);panel()})}));
+  aside.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const c=lsGet(CK,[])[+b.dataset.c];if(!c)return;backup('antes de restaurar cópia');push();load(c.data);msg('Cópia restaurada: '+c.name)}))}
+$('#bProj').addEventListener('click',e=>{pmode=!pmode;e.currentTarget.setAttribute('aria-pressed',pmode);panel()});
+$('#bNew').addEventListener('click',newProj);
+$('#fOpen').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';openFile(f)});
 $('#bCopy').addEventListener('click',()=>{const t=JSON.stringify({...S,img:S.img?{...S.img,...(!S.img.url&&imgEl?.src?.startsWith('data:')?{data:imgEl.src}:{})}:null},null,1);const show=()=>ask({title:'Projeto em JSON',text:'Copie o texto abaixo e salve como .json. Use Abrir para carregá-lo depois.',area:t,ok:'Fechar',cancel:''});try{navigator.clipboard.writeText(t).then(()=>{$('#st1').textContent='Projeto copiado como JSON. Cole num arquivo .json e use Abrir para voltar a ele.'},show)}catch(e){show()}});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 function setView(v){view=v;main.classList.toggle('v2d',v==='2d');main.classList.toggle('v3d',v==='3d');document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));requestAnimationFrame(()=>{render();build3()})}
@@ -894,6 +953,8 @@ function init3(){
   Object.assign(T.f,{gran:new THREE.MeshStandardMaterial({map:texGran(),roughness:.3}),beigeD:ms(0xb9ae9c,{roughness:1}),dkw:ms(0x4a3426,{roughness:.8}),green:ms(0x66705c,{roughness:.5}),
     cerIn:ms(0xe4e4e2,{roughness:.2}),card:ms(0xc39a6b,{roughness:.95}),tape:ms(0xd8c39e,{roughness:.4}),pine:ms(0xe2c79c,{roughness:.85}),char:ms(0x2b2a2a,{roughness:1}),silver:ms(0xb9bcc0,{metalness:.5,roughness:.35}),granL:new THREE.MeshStandardMaterial({map:texGranL(),roughness:.3}),steelD:ms(0x8d9196,{metalness:.7,roughness:.25}),blk:ms(0x19191b,{roughness:.25,metalness:.2}),dkw2:ms(0x4a3022,{roughness:.55}),mirror:ms(0xd5dde0,{metalness:.35,roughness:.08}),brass:ms(0xb08d4a,{metalness:.7,roughness:.35}),curtain:new THREE.MeshStandardMaterial({map:texCurtain(),roughness:1,side:THREE.DoubleSide})});
   {const ik=new THREE.MeshStandardMaterial({map:texIkat(),roughness:1});T.f.ikatBack=[ik,ik,T.f.fabL,T.f.fabL,T.f.fabL,ik]}
+  T.f.sisal=new THREE.MeshStandardMaterial({map:texSisal(),roughness:1});
+  T.fl={wood:new THREE.MeshStandardMaterial({map:texWood(),roughness:.45}),terra:new THREE.MeshStandardMaterial({map:texTile(0,[176,108,52],'#6d4a2c',18,.3),roughness:.5}),porc:new THREE.MeshStandardMaterial({map:texTile(0,[150,150,146],'#8a8a86',8,.6),roughness:.35})};
   T.m.frame=ms(0xf4f4f2,{roughness:.5});
   return true;
 }
@@ -920,7 +981,7 @@ function build3(){
     }
   }
   for(const f of S.furn)build3F(f);
-  for(const rm of rooms()){const sh=new THREE.Shape(rm.net.map(p=>new THREE.Vector2(p.x,-p.y))),geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);const f=new THREE.Mesh(geo,m.floor);f.position.y=.004;f.receiveShadow=true;grp.add(f)}
+  for(const rm of rooms()){const sh=new THREE.Shape(rm.net.map(p=>new THREE.Vector2(p.x,-p.y))),geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);const f=new THREE.Mesh(geo,floorMat(rm));f.position.y=.004;f.receiveShadow=true;grp.add(f)}
   const cs=$('#cut');if(maxH){cs.max=fmt(maxH,2).replace(',','.');if(cut===null)cs.value=cs.max}$('#cutv').textContent=fmt(cut??maxH)+' m';
   const [x0,y0,x1,y1]=bbox(),cx=(x0+x1)/2,cy=(y0+y1)/2;T.sun.position.set(cx+12,22,cy+9);T.sun.target.position.set(cx,0,cy);
   need3=true;

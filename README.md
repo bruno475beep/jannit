@@ -11,7 +11,9 @@ Modelador de plantas arquitetônicas que roda no navegador, num espírito de BIM
 - Ambientes com área útil e perímetro calculados pela face interna das paredes
 - Planta de fundo (PNG/JPG) com calibração de escala
 - Vista 3D ao lado, com corte de altura e paredes recortadas automaticamente (as do lado da câmera abaixam enquanto você gira)
-- Desfazer/refazer, salvamento automático no navegador e exportação/importação em JSON
+- Projetos: vários projetos salvos no navegador, cópias automáticas antes de Novo/Abrir/Exemplo, e arquivo `.jannit.json` para guardar ou mandar para alguém
+- Pisos por ambiente (madeira, terracota na cozinha e na área de serviço, porcelanato no banheiro)
+- Desfazer/refazer e salvamento automático no navegador
 
 É um único `index.html`, sem build. O 3D usa three.js (r128, via CDN).
 
