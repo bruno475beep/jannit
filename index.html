@@ -335,7 +335,7 @@ function moveKids(f,kids){const c=Math.cos(f.rot),s=Math.sin(f.rot);for(const k 
 let fKind='';
 function fPlace(cp,f,ex){
   const it=CAT[f.k],r={x:cp.x,y:cp.y,rot:f.rot};fKind='';
-  if(!shift&&!it.free){
+  if(!shift&&!it.free&&Math.abs(Math.sin(2*f.rot))<.01){
     const tol=Math.max(.25,16/V.z);let best=null,bd=1e9;
     for(const w of S.walls){if(w.sep)continue;const q=proj(cp,w);if(q.s<-.05||q.s>q.G.L+.05)continue;if(q.d<w.t/2+f.d/2+tol&&q.d<bd){bd=q.d;best={w,q}}}
     if(best){
@@ -355,9 +355,10 @@ function fPlace(cp,f,ex){
   return r;
 }
 function ghostAt(p){const it=CAT[furnPick],f={id:0,k:furnPick,w:it.w,d:it.d,h:it.h,e:it.e||0,rot:fRot};Object.assign(f,fPlace(p,f));return f}
-function rotF(){
-  if(tool==='furn'){fRot+=Math.PI/2;fGhost=ghostAt(cur);render();return}
-  const f=sel?.k==='furn'&&F(sel.id);if(!f)return;push();const kids=kidsOf(f);f.rot=(f.rot+Math.PI/2)%(2*Math.PI);moveKids(f,kids);changed();
+// R gira 90°, Shift+R gira 45°
+function rotF(st=Math.PI/2){
+  if(tool==='furn'){fRot+=st;fGhost=ghostAt(cur);render();return}
+  const f=sel?.k==='furn'&&F(sel.id);if(!f)return;push();const kids=kidsOf(f);f.rot=(f.rot+st)%(2*Math.PI);moveKids(f,kids);changed();
 }
 function dupF(){
   const f=sel?.k==='furn'&&F(sel.id);if(!f)return;push();const dx=Math.cos(f.rot)*f.w,dy=Math.sin(f.rot)*f.w,kids=kidsOf(f),n={...f,id:nid(),x:f.x+dx,y:f.y+dy};
@@ -760,7 +761,7 @@ function doneBtn(){$('#done').hidden=!draw}
 function endDraw(){draw=null;typed='';snapI=null;showTyped();doneBtn();hint();render()}
 function applyTyped(){const L=num(typed);typed='';showTyped();if(!(L>0)||!draw)return;const a=draw.pts[draw.pts.length-1],t=snapI||cur;let dx=t.x-a.x,dy=t.y-a.y,l=Math.hypot(dx,dy);if(l<1e-6){dx=1;dy=0;l=1}const r4=v=>Math.round(v*1e4)/1e4,q={x:r4(a.x+dx/l*L),y:r4(a.y+dy/l*L)};push();addWall(a,q);draw.pts.push(q);snapI=null;changed()}
 function setTool(t){tool=t;draw=null;typed='';calib=null;hov=null;snapI=null;fGhost=null;showTyped();doneBtn();document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));c2.style.cursor=t==='select'?'default':t==='img'?'move':'crosshair';hint();panel();render()}
-function hint(){const m={select:'Clique para selecionar · arraste extremidades, paredes e aberturas · Del exclui',wall:draw?'Digite o comprimento e Enter · Esc, duplo clique ou botão direito encerra · Shift libera o ângulo':'Clique para iniciar a parede · os pontos se prendem a extremidades, meios e alinhamentos',door:'Clique sobre uma parede para inserir a porta · Esc volta',win:'Clique sobre uma parede para inserir a janela · Esc volta',calib:calib?'Clique no fim da medida conhecida':'Clique no início de uma medida conhecida da imagem (uma cota, por exemplo)',img:'Arraste para posicionar a imagem · Esc volta',furn:'Clique para colocar o móvel · perto de uma parede ele encosta e se alinha · R gira · Shift solta · Esc termina'};$('#st1').textContent=m[tool]||''}
+function hint(){const m={select:'Clique para selecionar · arraste extremidades, paredes e aberturas · Del exclui',wall:draw?'Digite o comprimento e Enter · Esc, duplo clique ou botão direito encerra · Shift libera o ângulo':'Clique para iniciar a parede · os pontos se prendem a extremidades, meios e alinhamentos',door:'Clique sobre uma parede para inserir a porta · Esc volta',win:'Clique sobre uma parede para inserir a janela · Esc volta',calib:calib?'Clique no fim da medida conhecida':'Clique no início de uma medida conhecida da imagem (uma cota, por exemplo)',img:'Arraste para posicionar a imagem · Esc volta',furn:'Clique para colocar o móvel · perto de uma parede ele encosta e se alinha · R gira 90° · Shift+R 45° · Shift solta · Esc termina'};$('#st1').textContent=m[tool]||''}
 function zoomAt(mx,my,f){const w=toW({x:mx,y:my});V.z=clamp(V.z*f,4,900);V.ox=mx-w.x*V.z;V.oy=my-w.y*V.z}
 
 const ptrs=new Map();let pinch=null;
@@ -849,7 +850,7 @@ addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(typed){typed='';showTyped();render()}else if(draw)endDraw();else if(tool!=='select')setTool('select');else{sel=null;panel();mark3();render()}return}
   if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();delSel();return}
   const map={v:'select',w:'wall',p:'door',j:'win',m:'furn'};if(map[k]){setTool(map[k]);return}
-  if(k==='f')flipOp('flip');if(k==='g')flipOp('side');if(k==='e')fit();if(k==='r')rotF();if(k==='d')dupF();
+  if(k==='f')flipOp('flip');if(k==='g')flipOp('side');if(k==='e')fit();if(k==='r')rotF(e.shiftKey?Math.PI/4:Math.PI/2);if(k==='d')dupF();
 });
 addEventListener('keyup',e=>{shift=e.shiftKey;if(e.key===' ')space=false});
 
@@ -865,7 +866,7 @@ function panel(){
   const st=aside.scrollTop,P=pal();
   if(pmode){h=projHTML()}
   else if(tool==='furn'){const grs=[...new Set(Object.values(CAT).map(i=>i.g))];
-    h=`<h2>Móveis</h2><p class="note">Escolha um item e clique na planta. Perto de uma parede, ele encosta de costas e se alinha aos vizinhos e ao canto (mesas, cadeiras e puff ficam soltos). Caixas e estantes empilham. <b>R</b> gira · <b>Shift</b> solta · <b>Esc</b> termina.</p><label class="f wide"><span>Procurar</span><input id="fq" type="search" autocomplete="off" placeholder="Ex.: cômoda, sofá, granito"></label>`+grs.map(gr=>`<h3 data-g>${gr}</h3><div class="cat">${Object.entries(CAT).filter(([,i])=>i.g===gr).map(([k,i])=>`<button data-k="${k}" aria-pressed="${k===furnPick}"><img alt="" src="${thumb(k,P)}"><span>${esc(i.n)}</span><small>${Math.round(i.w*100)} × ${Math.round(i.d*100)}</small></button>`).join('')}</div>`).join('')}
+    h=`<h2>Móveis</h2><p class="note">Escolha um item e clique na planta. Perto de uma parede, ele encosta de costas e se alinha aos vizinhos e ao canto (mesas, cadeiras e puff ficam soltos). Caixas e estantes empilham. <b>R</b> gira 90° · <b>Shift+R</b> gira 45° · <b>Shift</b> solta · <b>Esc</b> termina.</p><label class="f wide"><span>Procurar</span><input id="fq" type="search" autocomplete="off" placeholder="Ex.: cômoda, sofá, granito"></label>`+grs.map(gr=>`<h3 data-g>${gr}</h3><div class="cat">${Object.entries(CAT).filter(([,i])=>i.g===gr).map(([k,i])=>`<button data-k="${k}" aria-pressed="${k===furnPick}"><img alt="" src="${thumb(k,P)}"><span>${esc(i.n)}</span><small>${Math.round(i.w*100)} × ${Math.round(i.d*100)}</small></button>`).join('')}</div>`).join('')}
   else if(sel?.k==='wall'){const w=W(sel.id),G=wGeo(w);
     h=`<h2>${w.sep?'Divisória de ambiente':'Parede'}</h2>${fld('Comprimento','L',fmt(G.L),'m')}${w.sep?'':fld('Espessura','t',Math.round(w.t*100),'cm')+fld('Altura','h',fmt(w.h),'m')}
     <label class="chk"><input type="checkbox" id="cSep" ${w.sep?'checked':''}> Só divisória de ambiente (sem parede)</label>
@@ -873,8 +874,8 @@ function panel(){
     <div class="row"><button class="btn" id="bDel">Excluir</button></div>`}
   else if(sel?.k==='furn'){const f=F(sel.id),it=CAT[f.k];
     h=`<h2>${esc(it.n)}</h2>${fld('Largura','fw',Math.round(f.w*100),'cm')}${fld('Profundidade','fd',Math.round(f.d*100),'cm')}${fld('Altura','fh',Math.round(f.h*100),'cm')}${fld('Altura do piso','fe',Math.round(f.e*100),'cm')}${fld('Rotação','fr',Math.round(((f.rot*180/Math.PI)%360+360)%360),'°')}
-    <div class="row"><button class="btn" id="bRot">Girar 90° <span class="note">&nbsp;R</span></button><button class="btn" id="bDup">Duplicar ao lado <span class="note">&nbsp;D</span></button></div>
-    <p class="note">Arraste para mover. Perto de uma parede, o móvel encosta de costas nela e se alinha aos vizinhos e ao canto; Shift solta. O que está em cima (torneira, cooktop) acompanha.</p>
+    <div class="row"><button class="btn" id="bRot">Girar 90° <span class="note">&nbsp;R</span></button><button class="btn" id="bRot45">Girar 45° <span class="note">&nbsp;Shift+R</span></button><button class="btn" id="bDup">Duplicar ao lado <span class="note">&nbsp;D</span></button></div>
+    <p class="note">Arraste para mover. Perto de uma parede, o móvel encosta de costas nela e se alinha aos vizinhos e ao canto. Na diagonal (45°), fica solto, e Shift também solta. O que está em cima (torneira, cooktop) acompanha.</p>
     <div class="row"><button class="btn" id="bDel">Excluir</button></div>`}
   else if(sel?.k==='op'){const o=S.ops.find(o=>o.id===sel.id),d=o.type==='door';
     h=`<h2>${d?'Porta':'Janela'}</h2>${fld('Largura','wd',Math.round(o.wd*100),'cm')}${fld('Altura','ht',Math.round(o.ht*100),'cm')}${d?'':fld('Peitoril','sill',Math.round(o.sill*100),'cm')}${fld('Distância do início','s0',fmt(o.p-o.wd/2),'m')}
@@ -899,12 +900,12 @@ function panel(){
       <div class="row"><button class="btn y" id="bCal">Calibrar escala</button><button class="btn" id="bMove">Mover imagem</button><button class="btn" id="bRm">Remover</button></div>`
       :`<div class="row"><label class="btn y">Carregar imagem da planta<input type="file" id="fImg" accept="image/*" hidden></label></div><p class="note">PNG ou JPG (exporte o PDF como imagem). Depois você marca uma medida conhecida para acertar a escala e desenha por cima.</p>`}
     <h3>Ambientes</h3>${R.length?`<ul class="rl">${R.map((r,i)=>`<li><button data-r="${i}"><span>${esc(r.lab?.name||'Sem nome')}</span><span>${fmt(r.area)} m²</span></button></li>`).join('')}</ul>`:'<p class="note">Feche um contorno de paredes para criar um ambiente.</p>'}
-    <h3>Atalhos</h3><dl class="keys"><dt>V W P J</dt><dd>selecionar, parede, porta, janela</dd><dt>número + Enter</dt><dd>comprimento exato da parede</dd><dt>Shift</dt><dd>desenho sem trava de ângulo</dd><dt>F / G</dt><dd>inverte dobradiça / lado da porta</dd><dt>Espaço + arrastar</dt><dd>mover a vista</dd><dt>Ctrl+Z</dt><dd>desfazer</dd><dt>M · R · D</dt><dd>móveis · girar · duplicar</dd><dt>E</dt><dd>enquadrar</dd></dl>`;
+    <h3>Atalhos</h3><dl class="keys"><dt>V W P J</dt><dd>selecionar, parede, porta, janela</dd><dt>número + Enter</dt><dd>comprimento exato da parede</dd><dt>Shift</dt><dd>desenho sem trava de ângulo</dd><dt>F / G</dt><dd>inverte dobradiça / lado da porta</dd><dt>Espaço + arrastar</dt><dd>mover a vista</dd><dt>Ctrl+Z</dt><dd>desfazer</dd><dt>M · R · D</dt><dd>móveis · girar 90° · duplicar</dd><dt>Shift+R</dt><dd>girar o móvel 45°</dd><dt>E</dt><dd>enquadrar</dd></dl>`;
   }
   aside.innerHTML=h;if(tool==='furn')aside.scrollTop=st;
   aside.querySelectorAll('input[id^=i_]').forEach(inp=>inp.addEventListener('change',()=>apply(inp.id.slice(2),num(inp.value))));
   const on=(id,f,ev='click')=>{const el=aside.querySelector('#'+id);if(el)el.addEventListener(ev,f)};
-  on('bDel',delSel);on('bRot',rotF);on('bDup',dupF);
+  on('bDel',delSel);on('bRot',()=>rotF());on('bRot45',()=>rotF(Math.PI/4));on('bDup',dupF);
   aside.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{furnPick=b.dataset.k;fGhost=null;panel()}));
   if(pmode)projBind(on);
   on('fq',e=>{const q=e.target.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');aside.querySelectorAll('.cat').forEach(g=>{let n=0;g.querySelectorAll('button').forEach(b=>{const ok=!q||b.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q);b.hidden=!ok;if(ok)n++});g.hidden=!n;g.previousElementSibling.hidden=!n})},'input');
